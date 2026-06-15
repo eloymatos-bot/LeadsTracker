@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error de Conexión - Leads Tracker</title>
+    <!-- Local CSS files -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden transform transition-all duration-300 hover:shadow-2xl">
+        <div class="bg-red-600 p-6 flex items-center justify-center">
+            <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+        </div>
+        <div class="p-8">
+            <h1 class="text-2xl font-bold text-gray-800 mb-4 text-center">Error de Conexión a Base de Datos</h1>
+            <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                {{ message }}
+            </p>
+            
+            <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded mb-6 text-xs text-yellow-800">
+                <p class="font-semibold mb-1">Pasos recomendados para solucionar:</p>
+                <ol class="list-decimal pl-4 space-y-1">
+                    <li>Verifique que el archivo <span class="font-mono bg-yellow-100 px-1 py-0.5 rounded">.env</span> esté presente en la raíz del proyecto.</li>
+                    <li>Compruebe que las credenciales (<span class="font-semibold">DB_HOST</span>, <span class="font-semibold">DB_USER</span>, <span class="font-semibold">DB_PASSWORD</span>, etc.) coincidan con su servidor MySQL.</li>
+                    <li>Si usa <span class="font-semibold">AWS RDS</span>, asegúrese de que el Security Group permita tráfico de entrada en el puerto <span class="font-semibold">3306</span> para su dirección IP actual o la IP de su servidor EC2.</li>
+                </ol>
+            </div>
+
+            <div class="flex justify-center space-x-4">
+                <a href="{{ url_for('index') }}" class="btn-secondary px-6 py-2 rounded-lg text-sm font-semibold shadow-sm focus:outline-none">
+                    Reintentar Formulario
+                </a>
+                <a href="{{ url_for('list_leads') }}" class="btn-primary px-6 py-2 rounded-lg text-sm font-semibold shadow-sm focus:outline-none">
+                    Ver Panel de Leads
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
